@@ -2,7 +2,7 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-social-recap is an Agent Skill. You give it one public Instagram and Threads profile and a date range. It makes a look-back notebook of the posts in that range. It also makes a 9:16 story card and a 1:1 post card that you can share. All the work runs on your Mac.
+social-recap is an Agent Skill. You give it an Instagram and Threads profile and a date range, for example one month or a whole year. It makes a look-back notebook of the posts in that range, such as a monthly recap or a year in review. It also makes a 9:16 story card and a 1:1 post card that you can share. All the work runs on your Mac.
 
 <p>
   <img src="docs/sample-post-1x1.png" width="360" alt="1:1 post card for the sample account @sample.recap, with a word cloud and a photo">
@@ -118,11 +118,13 @@ The agent then does these steps:
 2. It asks you which sources to include.
 3. It reads the posts, builds the notebook, and shows you the notebook and the two cards.
 
+For a year in review, give the first and the last day of the year, for example `2026-01-01` to `2026-12-31`. In a test on `@nasa` for 2026, the skill read all 314 Instagram posts of the year. Threads stopped giving older posts at 2026-04-11. The site sent no next page, so the notebook had no Threads posts from before that date. If Threads stops before your start date, the agent tells you the date of the oldest post that it got.
+
 If your Threads name is different from your Instagram name, also paste the Threads link, for example `https://www.threads.com/@name`. If you change a stop word or the look, ask the agent to rebuild without a new scrape.
 
 ## Privacy
 
-- The skill reads only public profiles or your own account. It does not read a private account, also when your browser can show it.
+- The skill reads the posts that your signed-in ego-browser can see. That includes your own account, also when it is private. The code does not block a private account of a different person. The skill instructions tell the agent not to read one, also when your browser can show it.
 - The scrape only reads. It never likes, follows, comments or posts.
 - All analysis runs on your Mac. Post text and images never go to a translation service, an NLP service or an AI web service.
 - The output folder holds the photos and the words of the account owner. Keep the folder out of git. Before you publish a notebook of a different person's profile, ask that person.

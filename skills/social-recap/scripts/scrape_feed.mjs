@@ -4,7 +4,7 @@
 const fs = await import("node:fs/promises");
 const config = __CONFIG__; // { site, url, rawDir, startEpoch, maxScrolls }
 
-const QUIET_SCROLLS_BEFORE_STOP = 3;
+const QUIET_SCROLLS_BEFORE_STOP = 8;
 const POST_PATTERN = /"taken_at":\s*(\d{9,})/g;
 
 await fs.mkdir(config.rawDir, { recursive: true });
@@ -34,7 +34,7 @@ let quietScrolls = 0;
 let scrolls = 0;
 let reachedStart = false;
 while (scrolls < config.maxScrolls && quietScrolls < QUIET_SCROLLS_BEFORE_STOP && !reachedStart) {
-  await page.evaluate(() => window.scrollBy(0, 4000));
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(2500);
   scrolls++;
   const batchDates = [];

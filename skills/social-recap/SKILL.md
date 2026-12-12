@@ -1,6 +1,6 @@
 ---
 name: social-recap
-description: Turn one public Instagram and Threads profile into a look-back notebook for a date range that the user gives. The notebook has a cover, a numbers page (stat tiles, posting hours, weekdays, word cloud) and a timeline. The skill also makes a 9:16 story card and a 1:1 post card to share it. Use this skill when the user asks for a recap, a look-back, a year in review, a monthly or yearly summary, a "wrapped", or the stats of an Instagram or Threads account between two dates. Use it also when the user does not say "notebook" or does not name both sites. The skill reads the posts through the user's signed-in ego-browser and analyzes them only on this Mac.
+description: Turn one Instagram and Threads profile (a public profile, or the user's own account) into a look-back notebook for a date range that the user gives. The notebook has a cover, a numbers page (stat tiles, posting hours, weekdays, word cloud) and a timeline. The skill also makes a 9:16 story card and a 1:1 post card to share it. Use this skill when the user asks for a recap, a look-back, a year in review, a monthly or yearly summary, a "wrapped", or the stats of an Instagram or Threads account between two dates. Use it also when the user does not say "notebook" or does not name both sites. The skill reads the posts through the user's signed-in ego-browser and analyzes them only on this Mac.
 license: MIT
 compatibility: macOS only. Needs python3, swift (Xcode command line tools), playwright-cli, and the ego-browser CLI from ego lite (github.com/citrolabs/ego-lite), signed in to Instagram and Threads. Needs network access to instagram.com and threads.com.
 metadata:
@@ -55,6 +55,7 @@ Before you start, ask the user for each input that is missing:
 
    Each step prints one JSON line. To set the output folder, set `OUT_DIR`. To rebuild after a code change without a new scrape, run the same command again with `SKIP_SCRAPE=1`.
 7. Read the JSON line of `parse.py`. `in_range` is the number of posts in the notebook. If `in_range` is 0, the profile has no posts in the range, or the scroll stopped too early. `scrape_feed.mjs` stops when one scroll brings only posts that are older than the start date, or after 60 scrolls. For a range longer than about one year on a busy account, increase `maxScrolls` in `scrape.sh`.
+   Also read the JSON line of each `scrape_feed.mjs` run. `reachedStart: false` tells you that the site sent no older posts before the start date. Threads can stop like this: in a test on `@nasa`, Threads sent no posts older than about eight months. Tell the user the date of the oldest post of that source in `posts.json`.
 8. Serve the output folder with `python3 -m http.server --directory <out_dir>`, and open `index.html`. Look at the cover, the numbers page and the timeline.
 9. Make sure that the word cloud does not show many filler words. To remove a filler word, add it to `assets/stopwords.txt`, then rebuild with `SKIP_SCRAPE=1`.
 10. Show the user the two cards in `share/`. The story card keeps its bottom 300 px empty for the Instagram link sticker.
