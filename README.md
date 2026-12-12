@@ -15,6 +15,8 @@ The cards above show `@sample.recap`, a fictional account. Its photos are CC0 ph
 
 The image links to the 27 s demo video on YouTube.
 
+See a real result: [a yearly review built from nine years of my own posts](https://21-breakincode.com/demos/social-recap/yearly).
+
 ## Contents
 
 - [What you get](#what-you-get)

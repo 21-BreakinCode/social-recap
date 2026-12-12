@@ -15,6 +15,8 @@ social-recap 是一個 Agent Skill。你給它一個 Instagram 與 Threads 帳�
 
 點圖片可以在 YouTube 觀看 27 秒的中文示範短片。
 
+實際成果：[用我自己九年貼文做成的年度回顧](https://21-breakincode.com/demos/social-recap/yearly?lang=zh)。
+
 ## 目錄
 
 - [你會得到什麼](#你會得到什麼)
