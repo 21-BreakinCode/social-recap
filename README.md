@@ -1,6 +1,6 @@
 # social-recap
 
-social-recap is an Agent Skill. It turns one public Instagram and Threads profile into a look-back notebook for a date range that you give. You also get a 9:16 story card and a 1:1 post card to share it. Everything runs on your Mac.
+social-recap is an Agent Skill. You give it one public Instagram and Threads profile and a date range. It makes a look-back notebook of the posts in that range. It also makes a 9:16 story card and a 1:1 post card that you can share. All the work runs on your Mac.
 
 <p>
   <img src="docs/sample-post-1x1.png" width="360" alt="1:1 post card for the sample account @sample.recap, with a word cloud and a photo">
@@ -26,19 +26,19 @@ out/social-recap/nasa_2026-11-01_2026-11-30/
     └── post-1x1.png
 ```
 
-The notebook uses a planner look: graph paper, colored tabs on the right edge, a red stamp, and taped photos.
+The notebook looks like a paper planner. It has graph paper, colored tabs on the right edge, a red stamp and taped photos.
 
 ## Requirements
 
 - macOS. The skill uses Apple NaturalLanguage to split words and Apple Vision to read text in story frames.
 - `python3` and `swift` (Xcode command line tools: `xcode-select --install`).
 - `playwright-cli` (`npm install -g @playwright/cli`). It renders the share cards.
-- The `ego-browser` CLI from [ego lite](https://github.com/citrolabs/ego-lite). The skill reads posts through this browser, so you must sign in to instagram.com and threads.com in it first. The skill never asks for your password.
+- The `ego-browser` CLI from [ego lite](https://github.com/citrolabs/ego-lite). The skill reads the posts through this browser. Before you use the skill, sign in to instagram.com and threads.com in ego lite. The skill never asks for your password.
 - An agent that loads Agent Skills, for example Claude Code, Codex, pi or Hermes.
 
 ## Install
 
-The skill follows the open [Agent Skills](https://agentskills.io/specification) format. A skill is a folder with a `SKILL.md` file. This repository keeps it in `skills/social-recap/`. Pick one method.
+The skill uses the open [Agent Skills](https://agentskills.io/specification) format. In this format, a skill is a folder with a `SKILL.md` file. This repository keeps the skill in `skills/social-recap/`. Use one of the three methods below.
 
 ### With an installer (most agents)
 
@@ -48,7 +48,7 @@ The [`skills` CLI](https://github.com/vercel-labs/skills) installs the skill for
 npx skills add 21-BreakinCode/social-recap
 ```
 
-Add `-g` to install it for your user instead of the current project.
+To install the skill for your user account and not only for the current project, add `-g`.
 
 ### Claude Code plugin
 
@@ -59,11 +59,13 @@ Add `-g` to install it for your user instead of the current project.
 
 ### By hand
 
-Clone the repository once, then link the skill folder into the folder that your agent reads:
+Clone the repository one time:
 
 ```sh
 git clone https://github.com/21-BreakinCode/social-recap.git ~/src/social-recap
 ```
+
+Then link the skill folder into the folder that your agent reads:
 
 | Agent | Command |
 |---|---|
@@ -79,14 +81,20 @@ Paste the profile link and the dates to your agent, for example:
 
 > Make a recap of https://www.instagram.com/nasa/ from 2026-11-01 to 2026-11-30.
 
-The agent opens the profile and finds what it can read: the Instagram posts, the story highlights, and a Threads profile with the same name. It asks you which of them to include. Give a second link, such as `https://www.threads.com/@name`, when the Threads name is different. Then it runs the pipeline and shows you the notebook and the two cards. To rebuild after you change a stop word or the look, ask it to rebuild without a new scrape.
+The agent then does these steps:
+
+1. It opens the profile and finds the sources that it can read: the Instagram posts, the story highlights, and a Threads profile with the same name.
+2. It asks you which sources to include.
+3. It reads the posts, builds the notebook, and shows you the notebook and the two cards.
+
+If your Threads name is different from your Instagram name, also paste the Threads link, for example `https://www.threads.com/@name`. If you change a stop word or the look, ask the agent to rebuild without a new scrape.
 
 ## Privacy
 
-- The skill reads only public profiles, or your own account. It does not read a private account, even when your browser can see it.
+- The skill reads only public profiles or your own account. It does not read a private account, also when your browser can show it.
 - The scrape only reads. It never likes, follows, comments or posts.
-- All analysis runs on your Mac. Post text and images never go to a translation, NLP or AI web service.
-- The output folder holds other people's photos and words. Keep it out of git, and ask the account owner before you publish a notebook of their profile.
+- All analysis runs on your Mac. Post text and images never go to a translation service, an NLP service or an AI web service.
+- The output folder holds the photos and the words of the account owner. Keep the folder out of git. Before you publish a notebook of a different person's profile, ask that person.
 
 ## Develop
 
@@ -101,4 +109,4 @@ uvx --from skills-ref agentskills validate skills/social-recap
 
 ## License
 
-The code is under the MIT License, in `LICENSE`. The Bricolage Grotesque font in `skills/social-recap/assets/fonts/` is under the SIL Open Font License 1.1, in `skills/social-recap/assets/fonts/OFL.txt`.
+The code uses the MIT License, in `LICENSE`. The Bricolage Grotesque font in `skills/social-recap/assets/fonts/` uses the SIL Open Font License 1.1, in `skills/social-recap/assets/fonts/OFL.txt`.
