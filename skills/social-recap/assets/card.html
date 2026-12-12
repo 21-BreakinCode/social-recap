@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<title>Share card</title>
+<link rel="stylesheet" href="../notebook.css">
+<link rel="stylesheet" href="../recap.css">
+<style>
+  /* One card, two sizes: ?format=story (1080x1920) or ?format=post (1080x1080). */
+  html, body { margin: 0; overflow: hidden; }
+  .share { position: relative; box-sizing: border-box; background: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px; color: var(--ink); font-family: var(--body); overflow: hidden; }
+  .tabs-edge { position: absolute; right: 0; top: 0; bottom: 0; width: 22px; display: flex; flex-direction: column; }
+  .tabs-edge i { flex: 1; }
+  .when { font: 600 26px/1.2 var(--body); color: var(--ink-3); letter-spacing: .02em; }
+  .share h1 { font: 800 118px/0.95 var(--display); letter-spacing: -0.045em; margin: 18px 0 0; color: var(--ink); white-space: nowrap; }
+  .share .lede { font-size: 34px; line-height: 1.5; color: var(--ink-2); margin: 26px 0 0; }
+  .polaroid { background: #fff; padding: 18px 18px 64px; box-shadow: var(--lift); position: relative; }
+  .polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 30px/1 var(--hand); color: var(--ink-2); }
+  .polaroid::before { content: ""; position: absolute; top: -18px; left: 50%; width: 170px; height: 40px; margin-left: -85px; background: var(--sticky-blue); opacity: .85; transform: rotate(-3deg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 4px solid var(--ink); }
+  .stats div { padding: 20px 14px 0 0; }
+  .stats b { display: block; font: 800 64px/1 var(--display); letter-spacing: -0.03em; }
+  .stats span { display: block; margin-top: 8px; font-size: 25px; line-height: 1.35; color: var(--ink-2); }
+  .share .cloud-title { font: 700 34px/1.3 var(--body); margin: 0 0 6px; }
+  .cloud-title em { font-style: normal; background: var(--sticky-yellow); padding: 0 8px; }
+  svg.cloud { display: block; width: 100%; font-family: var(--body); font-weight: 700; }
+  .cta { display: inline-block; background: var(--ink); color: #fff; font: 700 36px/1 var(--body); padding: 22px 34px; border-radius: 999px; }
+
+  /* 9:16 story. The bottom 300px stays free for the link sticker and the reply bar. */
+  .story { width: 1080px; height: 1920px; padding: 150px 86px 0 86px; }
+  .story .top { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; }
+  .story .polaroid { width: 360px; height: 470px; box-sizing: border-box; transform: rotate(3deg); margin-top: 20px; }
+  .story .stats { margin-top: 64px; }
+  .story .cloud-box { margin-top: 64px; }
+  .story svg.cloud { height: 460px; }
+  .story .bottom { position: absolute; left: 86px; right: 86px; bottom: 330px; display: flex; align-items: center; gap: 24px; }
+
+  /* 1:1 post. */
+  .post { width: 1080px; height: 1080px; padding: 84px 86px 0 78px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 44px; align-content: start; }
+  .share.post h1 { font-size: 92px; }
+  .share.post .lede { font-size: 29px; margin-top: 18px; }
+  .post .polaroid { width: 300px; height: 380px; box-sizing: border-box; transform: rotate(3deg); margin-top: 30px; }
+  .post .cloud-box { grid-column: 1 / -1; margin-top: -10px; }
+  .post svg.cloud { height: 300px; }
+  .share.post .cloud-title { font-size: 30px; }
+  .post .foot { position: absolute; border: 0; margin: 0; padding: 0; left: 78px; right: 86px; bottom: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--ink-3); }
+  .post .foot b { color: var(--ink); font: 800 30px/1 var(--display); }
+</style>
+</head>
+<body>
+<div class="share" id="card">
+  <div class="tabs-edge" aria-hidden="true"><i style="background:#17233d"></i><i style="background:var(--vermilion)"></i><i style="background:#0e6f78"></i></div>
+</div>
+
+<template id="story">
+  <div class="top">
+    <div>
+      <div class="when" data-k="when"></div>
+      <h1 data-k="title"></h1>
+      <p class="lede" data-k="lede"></p>
+    </div>
+    <figure class="polaroid"><img alt=""><figcaption data-k="photo_caption"></figcaption></figure>
+  </div>
+  <div class="stats" data-k="stats"></div>
+  <div class="cloud-box">
+    <p class="cloud-title" data-k="cloud_title"></p>
+    <svg class="cloud" viewBox="0 0 908 460"></svg>
+  </div>
+  <div class="bottom"><span class="cta" data-k="cta"></span></div>
+</template>
+
+<template id="post">
+  <div>
+    <div class="when" data-k="when"></div>
+    <h1 data-k="title"></h1>
+    <p class="lede" data-k="lede"></p>
+  </div>
+  <figure class="polaroid"><img alt=""><figcaption data-k="photo_caption"></figcaption></figure>
+  <div class="cloud-box">
+    <p class="cloud-title" data-k="cloud_title"></p>
+    <svg class="cloud" viewBox="0 0 916 300"></svg>
+  </div>
+  <div class="foot"><b data-k="title"></b><span data-k="foot"></span></div>
+</template>
+
+<script id="card-data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById("card-data").textContent);
+const WORDS = DATA.words;
+const INK_STEPS = ["#5a77cf", "#2350c8", "#1b3a96", "#17233d"];
+const format = new URLSearchParams(location.search).get("format") === "post" ? "post" : "story";
+
+const card = document.getElementById("card");
+card.classList.add(format);
+card.append(document.getElementById(format).content.cloneNode(true));
+card.querySelectorAll("[data-k]").forEach((node) => {
+  if (node.dataset.k === "stats") node.innerHTML = DATA.stats.map(([value, label]) => `<div><b></b><span></span></div>`).join("");
+  else node.textContent = DATA[node.dataset.k];
+});
+card.querySelectorAll(".stats div").forEach((cell, index) => {
+  cell.querySelector("b").textContent = DATA.stats[index][0];
+  cell.querySelector("span").textContent = DATA.stats[index][1];
+});
+card.querySelectorAll("figure.polaroid").forEach((figure) => { if (DATA.photo) figure.querySelector("img").src = DATA.photo; else figure.remove(); });
+
+const MIN_TITLE_PX = 40;
+document.fonts.ready.then(() => {
+  card.querySelectorAll("h1").forEach((title) => {  // a long handle shrinks to its column instead of pushing the photo off the card
+    for (let size = parseFloat(getComputedStyle(title).fontSize); title.scrollWidth > title.clientWidth && size > MIN_TITLE_PX; size -= 2) title.style.fontSize = `${size - 2}px`;
+  });
+  const svg = card.querySelector("svg.cloud");
+  const [, , width, height] = svg.getAttribute("viewBox").split(" ").map(Number);
+  const minFont = format === "post" ? 26 : 30, maxFont = format === "post" ? 96 : 120, gap = 5;
+  const maxCount = WORDS[0][1], minCount = WORDS[WORDS.length - 1][1];
+  const placed = [];
+  const overlaps = (box) => box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height
+    || placed.some((p) => box.x < p.x + p.w + gap && p.x < box.x + box.w + gap && box.y < p.y + p.h + gap && p.y < box.y + box.h + gap);
+  WORDS.forEach(([word, count]) => {
+    const share = maxCount === minCount ? 1 : Math.sqrt((count - minCount) / (maxCount - minCount));
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.textContent = word;
+    text.setAttribute("font-size", (minFont + share * (maxFont - minFont)).toFixed(1));
+    text.setAttribute("fill", INK_STEPS[Math.min(INK_STEPS.length - 1, Math.floor(share * INK_STEPS.length))]);
+    svg.appendChild(text);
+    const size = text.getBBox();
+    for (let step = 0; step < 6000; step++) {
+      const angle = step * 0.15, radius = 2.4 * angle;
+      const box = { x: width / 2 + radius * Math.cos(angle) * (width / height) - size.width / 2,
+        y: height / 2 + radius * Math.sin(angle) - size.height / 2, w: size.width, h: size.height };
+      if (overlaps(box)) continue;
+      placed.push(box);
+      text.setAttribute("x", box.x);
+      text.setAttribute("y", box.y - size.y);
+      return;
+    }
+    text.remove();  // no room: smaller words drop out of the card
+  });
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

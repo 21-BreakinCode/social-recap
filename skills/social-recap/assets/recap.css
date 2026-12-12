@@ -1,0 +1,41 @@
+/* Page parts of a social recap. The shared look (paper, tabs, stamp, notes, photos) is in notebook.css. */
+.wrap { max-width: 1120px; margin: 0 auto; }
+section { padding: var(--space) clamp(20px, 5vw, 72px) 0 clamp(20px, 5vw, 56px); }
+section:last-of-type { padding-bottom: var(--space); }
+.t-numbers { background: var(--vermilion); }
+.t-timeline { background: #0e6f78; }
+header.cover { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1120px; margin: 0 auto; padding: 110px clamp(20px, 5vw, 72px) 40px clamp(20px, 5vw, 56px); }
+header.cover .stamp { top: 40px; right: clamp(20px, 5vw, 72px); }
+header.cover .when { font: 600 15px/1.3 var(--display); color: var(--ink-3); margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 30px; border-top: 2px solid var(--ink); }
+.stat { padding: 18px 18px 18px 0; border-bottom: 1px solid rgba(23,35,61,.16); }
+.stat b { display: block; font: 800 44px/1 var(--display); letter-spacing: -0.03em; margin-bottom: 8px; color: var(--ink); }
+.stat span { color: var(--ink-2); font-size: 15px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 600 12px/1.6 var(--display); color: #fff; }
+.chip.ig { background: var(--rose); } .chip.highlight { background: #8c2f39; } .chip.threads { background: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.tags li { background: var(--sticky-yellow); padding: 6px 12px; box-shadow: var(--press); font-size: 14.5px; }
+.wcloud { position: relative; margin-top: 46px; }
+.wcloud svg { display: block; width: 100%; height: auto; margin-top: 10px; font-family: var(--body); font-weight: 700; }
+.wcloud text { cursor: default; transition: opacity .15s; }
+.wcloud svg:hover text { opacity: .35; }
+.wcloud svg text.on { opacity: 1; }
+.wcloud-tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; box-shadow: var(--press); }
+.wcloud-list summary { cursor: pointer; color: var(--ink-2); font-size: 14px; margin-top: 8px; }
+.wcloud-list ol { columns: 4 180px; font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
+.day { margin-top: 40px; }
+.day h3 { border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entry { display: grid; grid-template-columns: 64px 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(23,35,61,.14); align-items: start; }
+.entry time { font: 600 14px/1.6 var(--display); color: var(--ink-3); }
+.entry img { width: 96px; height: 96px; object-fit: cover; background: var(--paper-deep); box-shadow: var(--press); }
+.entry .noimg { width: 96px; height: 96px; display: grid; place-items: center; background: #fff; color: var(--ink-3); font-size: 12px; box-shadow: var(--press); }
+.entry p { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; white-space: pre-line; overflow-wrap: anywhere; }
+.entry a { font-size: 13px; }
+@media (max-width: 880px) {
+  header.cover { grid-template-columns: 1fr; padding-top: 90px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat b { font-size: 34px; }
+  .entry { grid-template-columns: 56px 1fr; }
+  .entry img, .entry .noimg { display: none; }
+}

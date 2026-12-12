@@ -1,0 +1,9 @@
+{
+  "name": "social-recap",
+  "version": "1.0.0",
+  "description": "Turn a public Instagram and Threads profile into a look-back notebook and share cards for a date range. Runs on your Mac.",
+  "author": { "name": "21-BreakinCode" },
+  "repository": "https://github.com/21-BreakinCode/social-recap",
+  "license": "MIT",
+  "keywords": ["instagram", "threads", "recap", "agent-skills"]
+}

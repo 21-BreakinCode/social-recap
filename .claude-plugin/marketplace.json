@@ -1,0 +1,16 @@
+{
+  "name": "social-recap",
+  "owner": {
+    "name": "21-BreakinCode"
+  },
+  "metadata": {
+    "description": "The social-recap Agent Skill: Instagram and Threads look-back notebooks, made on your Mac."
+  },
+  "plugins": [
+    {
+      "name": "social-recap",
+      "source": "./",
+      "description": "Turn a public Instagram and Threads profile into a look-back notebook and share cards for a date range. Runs on your Mac."
+    }
+  ]
+}
