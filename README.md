@@ -14,7 +14,7 @@ Demo video: pending.
 ## What you get
 
 ```
-"Make a recap of @nasa for November 2026"
+"Recap instagram.com/nasa for November 2026"
         │
         ▼
 out/social-recap/nasa_2026-11-01_2026-11-30/
@@ -75,11 +75,11 @@ To update the skill later, run `git -C ~/src/social-recap pull`.
 
 ## Use
 
-Ask your agent in plain words, for example:
+Paste the profile link and the dates to your agent, for example:
 
-> Make a recap of @nasa on Instagram and Threads from 2026-11-01 to 2026-11-30.
+> Make a recap of https://www.instagram.com/nasa/ from 2026-11-01 to 2026-11-30.
 
-The agent asks for any missing handle or date, runs the pipeline, and shows you the notebook and the two cards. To rebuild after you change a stop word or the look, ask it to rebuild without a new scrape.
+The agent opens the profile and finds what it can read: the Instagram posts, the story highlights, and a Threads profile with the same name. It asks you which of them to include. Give a second link, such as `https://www.threads.com/@name`, when the Threads name is different. Then it runs the pipeline and shows you the notebook and the two cards. To rebuild after you change a stop word or the look, ask it to rebuild without a new scrape.
 
 ## Privacy
 

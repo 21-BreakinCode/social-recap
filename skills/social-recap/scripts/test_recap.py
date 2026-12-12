@@ -4,6 +4,7 @@ import unittest
 
 import analyze
 import build_notebook
+import links
 import parse
 
 START, END = datetime.date(2026, 11, 1), datetime.date(2026, 11, 30)
@@ -74,6 +75,29 @@ class LedeTest(unittest.TestCase):
     def test_lede_lists_three_sources(self):
         stats = {"total": 6, "start": "a", "end": "b", "by_source": {"ig": 1, "highlight": 2, "threads": 3}}
         self.assertIn("1 Instagram posts, 2 story highlight frames and 3 Threads posts", build_notebook.lede_text(build_notebook.LABELS["en"], stats))
+
+
+class LinksTest(unittest.TestCase):
+    def test_profile_links_of_both_sites(self):
+        self.assertEqual(links.resolve(["https://www.instagram.com/nasa/?hl=en", "https://www.threads.net/@nasa.gov"]), {"ig": "nasa", "threads": "nasa.gov"})
+
+    def test_link_without_scheme_and_bare_handle(self):
+        self.assertEqual(links.resolve(["threads.com/@nasa"]), {"ig": None, "threads": "nasa"})
+        self.assertEqual(links.resolve(["@nasa"]), {"ig": "nasa", "threads": None})
+
+    def test_story_link_gives_its_profile(self):
+        self.assertEqual(links.site_and_handle("https://www.instagram.com/stories/nasa/3512345678/"), ("ig", "nasa"))
+
+    def test_post_and_highlight_links_are_refused(self):
+        for link in ("https://www.instagram.com/p/C1abc/", "https://www.instagram.com/stories/highlights/1789/", "https://www.threads.com/search"):
+            with self.assertRaises(ValueError):
+                links.site_and_handle(link)
+
+    def test_other_sites_and_two_profiles_are_refused(self):
+        with self.assertRaises(ValueError):
+            links.site_and_handle("https://x.com/nasa")
+        with self.assertRaises(ValueError):
+            links.resolve(["instagram.com/nasa", "instagram.com/esa"])
 
 
 if __name__ == "__main__":

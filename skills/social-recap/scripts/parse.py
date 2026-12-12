@@ -1,6 +1,7 @@
 """Turn the raw scrape files into posts.json: one schema, one handle, only dates inside the range.
 
-Usage: python3 -I parse.py <out_dir> <ig_handle|-> <threads_handle|-> <start YYYY-MM-DD> <end YYYY-MM-DD>
+Usage: python3 -I parse.py <out_dir> <ig_handle|-> <threads_handle|-> <start YYYY-MM-DD> <end YYYY-MM-DD> [sources]
+sources is a comma list of posts, highlights, threads (default: all three).
 Dates use the local time zone of this machine. The end date is inclusive.
 """
 import datetime
@@ -63,6 +64,9 @@ def load_json_texts(path):
         yield data
 
 
+ALL_SOURCES = "posts,highlights,threads"
+
+
 def collect(raw_dir, source, handle):
     posts = {}
     for path in sorted(raw_dir.glob("*.json")):
@@ -77,14 +81,15 @@ def collect(raw_dir, source, handle):
     return list(posts.values())
 
 
-def main(out_dir, ig_handle, threads_handle, start, end):
+def main(out_dir, ig_handle, threads_handle, start, end, sources=ALL_SOURCES):
     out_dir = pathlib.Path(out_dir)
     start_date, end_date = datetime.date.fromisoformat(start), datetime.date.fromisoformat(end)
     if start_date > end_date:
         sys.exit("start date is after end date")
     found = []
-    for source, folder, handle in (("ig", "ig", ig_handle), ("highlight", "highlights", ig_handle), ("threads", "threads", threads_handle)):
-        if handle != "-" and (out_dir / "raw" / folder).is_dir():
+    chosen = sources.split(",")
+    for choice, source, folder, handle in (("posts", "ig", "ig", ig_handle), ("highlights", "highlight", "highlights", ig_handle), ("threads", "threads", "threads", threads_handle)):
+        if choice in chosen and handle != "-" and (out_dir / "raw" / folder).is_dir():
             found += collect(out_dir / "raw" / folder, source, handle.lstrip("@"))
     posts = sorted((p for p in found if in_range(p, start_date, end_date)), key=lambda p: p["date"])
     assert all(tuple(p) == POST_KEYS for p in posts), "post schema drifted"
@@ -94,6 +99,6 @@ def main(out_dir, ig_handle, threads_handle, start, end):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 6:
+    if len(sys.argv) not in (6, 7):
         sys.exit(__doc__)
     main(*sys.argv[1:])

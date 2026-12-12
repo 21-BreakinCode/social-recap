@@ -13,7 +13,9 @@ metadata:
 The skill reads one profile's posts, Instagram story highlights and Threads posts for a date range, and builds a small static site in the planner-notebook look of `assets/notebook.css`: graph paper, colored tabs on the right edge, a red stamp, taped photos.
 
 ```
-recap.sh @handle @handle 2026-11-01 2026-11-30
+probe.sh <link> [<link>]  which sources exist: IG profile, its highlights, Threads    one JSON line
+recap.sh 2026-11-01 2026-11-30 <link> [<link>]   (SOURCES=posts,highlights,threads)
+  links.py         profile links to handles                                    {"ig", "threads"}
   scrape.sh        ego-browser scrolls each profile, saves raw API responses   raw/{ig,highlights,threads}/
   parse.py         one schema, one handle, only dates in range                 posts.json
   fetch_media.py   first image of each post; OCR on caption-less story frames media/, posts.json
@@ -26,7 +28,7 @@ recap.sh @handle @handle 2026-11-01 2026-11-30
 
 Ask for anything missing before you start:
 
-- The Instagram handle and the Threads handle. They are often the same. Use `-` to skip a site.
+- The profile link. Ask the user to paste it, for example `https://www.instagram.com/nasa/` or `https://www.threads.com/@nasa`. One link is enough. Give a second link only when the Threads name differs from the Instagram name. A bare `@handle` also works and counts as Instagram. A post, reel or highlight link does not work: ask for the profile link.
 - The start date and the end date, as `YYYY-MM-DD`. Both days are included. Dates use the time zone of this Mac.
 - The output folder. The default is `out/social-recap/<handle>_<start>_<end>/`, under the current working folder. If that folder is a git repository, make sure that `out/` is in its `.gitignore`, so the scraped posts never get committed.
 
@@ -34,16 +36,24 @@ Ask for anything missing before you start:
 
 1. Make sure that `ego-browser`, `playwright-cli`, `swift` (Xcode command line tools) and `python3` are on the PATH. Run `ego-browser skill` once and read its guide if you have not used ego-browser in this session.
 2. Make sure that the user is signed in to instagram.com and threads.com in ego-browser. A logged-out browser hits a login wall, and `scrape_feed.mjs` stops with the message `login wall, sign in to this site in ego-browser first`. Ask the user to sign in, then run the step again. Never ask for the password.
-3. Run the whole pipeline. `<skill_dir>` is the folder that holds this `SKILL.md`. The output goes under the current working folder:
+3. Find the sources. `<skill_dir>` is the folder that holds this `SKILL.md`:
 
    ```bash
-   <skill_dir>/scripts/recap.sh nasa nasa 2026-11-01 2026-11-30
+   <skill_dir>/scripts/probe.sh https://www.instagram.com/nasa/
    ```
 
-   Each step prints one JSON line. To rebuild after a code change without a new scrape, run it again with `SKIP_SCRAPE=1`.
-4. Read the `parse.py` line. `in_range` is the post count of the notebook. If it is 0, the profile has no posts in that range, or the scroll stopped too early. `scrape_feed.mjs` scrolls until one scroll brings only posts older than the start date, at most 60 scrolls. For a range longer than about a year on a busy account, raise `maxScrolls` in `scrape.sh`.
-5. Open `index.html` through a local server (`python3 -m http.server --directory <out_dir>`) and look at the cover, the numbers page and the timeline. Check that the word cloud is not full of filler words. To remove a filler word, add it to `assets/stopwords.txt` and rebuild with `SKIP_SCRAPE=1`.
-6. Show the user the two cards in `share/`. The story card keeps its bottom 300 px free for the Instagram link sticker.
+   It prints `{"ig": {"handle", "status", "highlights"}, "threads": {"handle", "status", "guessed"}}`. `status` is `found`, `not_found` or `login_wall`. `guessed: true` means the user gave no Threads link, so the probe tried the Instagram name on Threads.
+4. Ask the user which sources to include, as one multiple-choice question. List only the sources with `status: found`, and check all of them by default: Instagram posts, the story highlights (give the count), and the Threads profile. For a guessed Threads profile, name it (`threads.com/@nasa`), so the user can say that it is someone else. If a source has `login_wall`, go back to step 2.
+5. Run the whole pipeline with the chosen sources. The output goes under the current working folder:
+
+   ```bash
+   SOURCES=posts,highlights,threads <skill_dir>/scripts/recap.sh 2026-11-01 2026-11-30 https://www.instagram.com/nasa/
+   ```
+
+   Each step prints one JSON line. To rebuild after a code change without a new scrape, run it again with `SKIP_SCRAPE=1`. To pick the output folder, set `OUT_DIR`.
+6. Read the `parse.py` line. `in_range` is the post count of the notebook. If it is 0, the profile has no posts in that range, or the scroll stopped too early. `scrape_feed.mjs` scrolls until one scroll brings only posts older than the start date, at most 60 scrolls. For a range longer than about a year on a busy account, raise `maxScrolls` in `scrape.sh`.
+7. Open `index.html` through a local server (`python3 -m http.server --directory <out_dir>`) and look at the cover, the numbers page and the timeline. Check that the word cloud is not full of filler words. To remove a filler word, add it to `assets/stopwords.txt` and rebuild with `SKIP_SCRAPE=1`.
+8. Show the user the two cards in `share/`. The story card keeps its bottom 300 px free for the Instagram link sticker.
 
 Optional pages. The personal notebook that this skill comes from also has pages that need a human reading of the posts: themes of the mind, the people who appear, what the writer values, and wishes for next year. A script cannot write them. If the user asks for them, read `posts.json` yourself and write each page by hand with the same `notebook.css` parts (`.note` sticky notes, `.quote`, `.photo`), and add a tab for it in `nav.tabs` on every page.
 
@@ -58,6 +68,8 @@ Optional pages. The personal notebook that this skill comes from also has pages 
 
 Every file of the skill is listed here. Some installers copy only the files that `SKILL.md` names.
 
+- `scripts/probe.sh` and `scripts/probe.mjs`: check which sources exist before the scrape. They only open pages.
+- `scripts/links.py`: turns profile links into handles. `probe.sh` and `recap.sh` call it.
 - `scripts/recap.sh`: runs every step below in order.
 - `scripts/scrape.sh`: runs `scripts/scrape_feed.mjs` and `scripts/scrape_highlights.mjs` in ego-browser. ego-browser scripts get no arguments, so `scrape.sh` writes the config into `__CONFIG__`.
 - `scripts/parse.py`, `scripts/fetch_media.py`, `scripts/analyze.py`, `scripts/build_notebook.py`, `scripts/cards.sh`: the pipeline steps in the diagram.
