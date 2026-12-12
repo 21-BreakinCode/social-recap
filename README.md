@@ -1,5 +1,7 @@
 # social-recap
 
+English | [繁體中文](README.zh-TW.md)
+
 social-recap is an Agent Skill. You give it one public Instagram and Threads profile and a date range. It makes a look-back notebook of the posts in that range. It also makes a 9:16 story card and a 1:1 post card that you can share. All the work runs on your Mac.
 
 <p>
@@ -11,7 +13,7 @@ The cards above show `@sample.recap`, a fictional account. Its photos are CC0 ph
 
 [![Watch the 60 s demo video on YouTube](https://img.youtube.com/vi/o4mxjYK0UJ0/maxresdefault.jpg)](https://youtu.be/o4mxjYK0UJ0)
 
-The image links to the 60 s demo video on YouTube. A 9:16 Short in Mandarin is also on [YouTube](https://youtube.com/shorts/xFGopq7RPKI).
+The image links to the 60 s demo video on YouTube.
 
 ## Contents
 
