@@ -9,7 +9,9 @@ social-recap is an Agent Skill. You give it one public Instagram and Threads pro
 
 The cards above show `@sample.recap`, a fictional account. Its photos are CC0 photos from Openverse.
 
-Demo video: pending.
+[![Watch the 60 s demo video on YouTube](https://img.youtube.com/vi/o4mxjYK0UJ0/maxresdefault.jpg)](https://youtu.be/o4mxjYK0UJ0)
+
+The image links to the 60 s demo video on YouTube. A 9:16 Short in Mandarin is also on [YouTube](https://youtube.com/shorts/xFGopq7RPKI).
 
 ## Contents
 
