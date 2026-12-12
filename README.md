@@ -11,6 +11,20 @@ The cards above show `@sample.recap`, a fictional account. Its photos are CC0 ph
 
 Demo video: pending.
 
+## Contents
+
+- [What you get](#what-you-get)
+- [Requirements](#requirements)
+- [Install](#install)
+  - [Paste to your agent](#paste-to-your-agent)
+  - [With an installer](#with-an-installer-most-agents)
+  - [Claude Code plugin](#claude-code-plugin)
+  - [By hand](#by-hand)
+- [Use](#use)
+- [Privacy](#privacy)
+- [Develop](#develop)
+- [License](#license)
+
 ## What you get
 
 ```
@@ -38,7 +52,20 @@ The notebook looks like a paper planner. It has graph paper, colored tabs on the
 
 ## Install
 
-The skill uses the open [Agent Skills](https://agentskills.io/specification) format. In this format, a skill is a folder with a `SKILL.md` file. This repository keeps the skill in `skills/social-recap/`. Use one of the three methods below.
+The skill uses the open [Agent Skills](https://agentskills.io/specification) format. In this format, a skill is a folder with a `SKILL.md` file. This repository keeps the skill in `skills/social-recap/`. Use one of the four methods below.
+
+### Paste to your agent
+
+Copy this text and paste it to your agent, for example Claude Code, Codex, pi or Hermes. The agent installs the skill for you and tells you what is missing.
+
+```text
+Install the social-recap Agent Skill from https://github.com/21-BreakinCode/social-recap.
+1. Read the "Install" section of its README.
+2. Pick the install method that fits you, the agent that runs this prompt, and install the skill for my user account.
+3. Make sure that these commands work on this Mac: python3, swift, playwright-cli, ego-browser.
+   Tell me how to install each command that is missing. Do not install them without my yes.
+4. Tell me the folder where the skill is now, and how to start it.
+```
 
 ### With an installer (most agents)
 
