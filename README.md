@@ -11,7 +11,7 @@ social-recap is an Agent Skill. You give it an Instagram and Threads profile and
 
 The cards above show `@sample.recap`, a fictional account. Its photos are CC0 photos from Openverse.
 
-[![Watch the 27 s demo video on YouTube](https://img.youtube.com/vi/1WkXdC4tEUc/maxresdefault.jpg)](https://youtu.be/1WkXdC4tEUc)
+[![Watch the 27 s demo video on YouTube](https://img.youtube.com/vi/4y5v6CHDVvE/maxresdefault.jpg)](https://youtu.be/4y5v6CHDVvE)
 
 The image links to the 27 s demo video on YouTube.
 

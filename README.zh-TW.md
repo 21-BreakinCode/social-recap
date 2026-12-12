@@ -11,7 +11,7 @@ social-recap 是一個 Agent Skill。你給它一個 Instagram 與 Threads 帳�
 
 上面的卡片是 `@sample.recap`，這是虛構的帳號。照片是 Openverse 上的 CC0 照片。
 
-<a href="https://youtube.com/shorts/XUJleT5HuSw"><img src="https://img.youtube.com/vi/XUJleT5HuSw/oardefault.jpg" width="240" alt="在 YouTube 觀看 27 秒中文示範短片"></a>
+<a href="https://youtube.com/shorts/LMDizTaOHF4"><img src="https://img.youtube.com/vi/LMDizTaOHF4/oardefault.jpg" width="240" alt="在 YouTube 觀看 27 秒中文示範短片"></a>
 
 點圖片可以在 YouTube 觀看 27 秒的中文示範短片。
 
